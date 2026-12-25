@@ -13,13 +13,13 @@
 <meta property="og:url" content="https://bak7733-create.github.io/web-launcher/slt/">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#132033">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="솔루스틱스">
 <meta name="description" content="솔루스틱스는 물류 전략, 물류센터, 운송, 현장 운영, 시스템까지 물류 전 과정을 한 팀이 보는 종합물류컨설팅 기업입니다. 상담 02-6080-3233">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=Space+Grotesk:wght@500;700&amp;family=Kanit:ital,wght@1,700&amp;display=swap" rel="stylesheet">
 <style>
 /* 솔루스틱스 시안 v03 (2026-12-25) — v02 내용 유지 + 첫 화면·서비스 3D 물류 흐름 */
 :root{--navy:#132033;--navy2:#1C2B42;--deep:#0C1524;--or:#C2410C;--or2:#F4A06B;--bg:#F5F6F8;--card:#FFFFFF;--line:#E3E6EB;--ink:#132033;--mut:#4A5668;--pale:#C9D1DD;--r:10px}
@@ -50,16 +50,17 @@ svg .o{stroke:#C2410C!important}svg .of{fill:#C2410C!important;stroke:none!impor
 <style>
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
-.logo{display:flex;align-items:baseline;gap:10px}.logo b{font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:.04em}.logo span{font-size:14px;color:var(--mut)}
+.logo{display:flex;align-items:baseline;gap:10px}.slg{display:inline-block;font:italic 700 1em/1 Kanit,'Noto Sans KR',sans-serif;letter-spacing:0;white-space:nowrap;--lt:#1c4fa0}.slg svg{display:inline-block;width:1.846em;height:1.846em;margin:-.3em -.23em 0 -.1em;vertical-align:-.216em}.slg i{color:var(--lt)}.logo .slg{font-size:26px}.logo .ko{font-size:14px;color:var(--mut)}@media(max-width:400px){.logo .slg{font-size:24px}}
 .nav{display:flex;gap:30px;font-size:15px;font-weight:500}.nav a:hover{color:var(--or)}
 .hd .btn{min-height:44px;font-size:15px;padding:0 20px}
 .mbtn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;align-items:center;justify-content:center;cursor:pointer}
 .mbtn svg{width:22px;height:22px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
 @media(max-width:860px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:6px 32px 14px}.nav.open{display:flex}.nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}.nav a:last-child{border:0}.mbtn{display:inline-flex}.hd .btn{display:none}.in{padding:0 20px}.nav{padding-left:20px;padding-right:20px}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lba" gradientUnits="userSpaceOnUse" x1="14" y1="34" x2="54" y2="10"><stop offset="0" stop-color="#2559bd"/><stop offset="1" stop-color="#35a8dc"/></linearGradient><linearGradient id="loa" gradientUnits="userSpaceOnUse" x1="8" y1="54" x2="48" y2="32"><stop offset="0" stop-color="#f59a1c"/><stop offset="1" stop-color="#e2400f"/></linearGradient><symbol id="lga" viewBox="0 0 64 64"><g transform="translate(7 0) skewX(-10)" fill="none" stroke-width="12"><path d="M46 13.5H27A9.25 9.25 0 0 0 27 32H33" stroke="url(#lba)"/><path d="M45 7.5H49L56.5 13.5L49 19.5H45Z" fill="url(#lba)"/><path d="M6 50.5H37A9.25 9.25 0 0 0 37 32H31" stroke="url(#loa)"/></g></symbol><linearGradient id="lbd" gradientUnits="userSpaceOnUse" x1="14" y1="34" x2="54" y2="10"><stop offset="0" stop-color="#3f82ea"/><stop offset="1" stop-color="#6fcdf7"/></linearGradient><linearGradient id="lod" gradientUnits="userSpaceOnUse" x1="8" y1="54" x2="48" y2="32"><stop offset="0" stop-color="#f59a1c"/><stop offset="1" stop-color="#ee5220"/></linearGradient><symbol id="lgd" viewBox="0 0 64 64"><g transform="translate(7 0) skewX(-10)" fill="none" stroke-width="12"><path d="M46 13.5H27A9.25 9.25 0 0 0 27 32H33" stroke="url(#lbd)"/><path d="M45 7.5H49L56.5 13.5L49 19.5H45Z" fill="url(#lbd)"/><path d="M6 50.5H37A9.25 9.25 0 0 0 37 32H31" stroke="url(#lod)"/></g></symbol></defs></svg>
 <header>
  <div class="in hd">
-  <a class="logo" href="#top"><b>SOLUSTICS</b><span>솔루스틱스</span></a>
+  <a class="logo" href="#top"><span class="slg" role="img" aria-label="SOLUSTICS"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lga"/></svg><span aria-hidden="true">o<i>L</i>us<i>T</i>ics</span></span><span class="ko">솔루스틱스</span></a>
   <nav class="nav" id="nav" aria-label="주요 메뉴"><a href="#services">서비스</a><a href="#projects">주요 실적</a><a href="#process">수행 방식</a><a href="#retainer">정기 자문</a><a href="#about">회사 소개</a><a href="#contact">상담 문의</a></nav>
   <a class="btn p" href="#contact">상담 문의</a>
   <button class="mbtn" id="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -69,7 +70,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 <style>
 /* 시안 v03: 3D 물류 흐름. 장면은 뒤에 고정되고 글이 그 위로 지나간다 */
 .story{position:relative;background:#DAF1FF;color:#fff;--hd:73px}
-.stage{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));overflow:hidden;background:#F6A878 url(poster3d.jpg) center/cover}
+.stage{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));overflow:hidden;background:#F6A878 url(poster3d.jpg?v=2) center/cover}
 #flow3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
 .has3d #flow3d{opacity:1}.no3d #flow3d,.no3d .lb,.no3d .stepnav{display:none}
 .stage::before,.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .45s}
@@ -89,17 +90,17 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .pn .in{width:100%}.pn .t{max-width:500px;display:flex;flex-direction:column;gap:18px}
 .pn.first{min-height:calc(100vh - var(--hd));min-height:calc(100svh - var(--hd))}.pn.first .t{max-width:560px;gap:20px}
 .pn h1{display:flex;flex-direction:column;gap:12px;line-height:1;font-weight:700}
-.pn h1 .en{font-size:clamp(50px,6.6vw,92px);letter-spacing:.01em;line-height:.95}
+.pn h1 .slg{font-size:clamp(50px,5.9vw,84px);--lt:#a5dcff}.lit .pn h1 .slg{--lt:#1c4fa0}
 .pn h1 small{font-size:clamp(17px,1.7vw,21px);letter-spacing:.02em;color:#FFE0BF}.lit .pn h1 small{color:var(--or)}
 .pn .slogan{font-size:clamp(26px,3.1vw,38px);font-weight:900;line-height:1.35;letter-spacing:-.02em}
 .pn h2{font-size:clamp(30px,3.8vw,46px)}.pn h3{font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1.35;letter-spacing:-.02em;text-wrap:balance}
 .pn .l{font-size:clamp(16px,1.4vw,19px);color:#F4E9F2;transition:color .35s}.lit .pn .l,.no3d .pn:not(.first) .l{color:#33425A}
 .pn .btn.g{background:rgba(84,38,120,.45);border-color:rgba(255,255,255,.55)}.lit .pn .btn.g{background:#fff;border-color:#8FA0B8;color:var(--navy)}
-.no3d .pn{min-height:0;padding:56px 0}.no3d .stage{display:none}.no3d .flow{margin-top:0}.no3d .pn.first{padding:96px 0;background:linear-gradient(90deg,rgba(58,34,92,.92) 20%,rgba(190,84,84,.2) 70%),url(poster3d.jpg) center/cover}
+.no3d .pn{min-height:0;padding:56px 0}.no3d .stage{display:none}.no3d .flow{margin-top:0}.no3d .pn.first{padding:96px 0;background:linear-gradient(90deg,rgba(58,34,92,.92) 20%,rgba(190,84,84,.2) 70%),url(poster3d.jpg?v=2) center/cover}
 @media(max-width:1100px) and (min-width:861px){.stepnav{right:14px}.stepnav a{font-size:0;gap:0}}
 @media(max-width:860px){
  .story{--hd:61px}header .hd{padding:8px 20px}.stage{background-image:none}
- .no3d .pn.first{background:linear-gradient(rgba(58,34,92,.78),rgba(92,44,100,.78)),url(poster3d.jpg) 62% center/cover}
+ .no3d .pn.first{background:linear-gradient(rgba(58,34,92,.78),rgba(92,44,100,.78)),url(poster3d.jpg?v=2) 62% center/cover}
  .stage::before{background:linear-gradient(180deg,rgba(255,185,136,0) 34%,rgba(168,62,104,.80) 56%,rgba(84,38,120,.94) 78%)}
  .stage::after{background:linear-gradient(180deg,rgba(218,241,255,0) 36%,rgba(244,251,255,.86) 56%,rgba(255,255,255,.97) 74%)}
  .pn,.pn.first{align-items:flex-end;padding-bottom:104px}.pn .t,.pn.first .t{max-width:none;gap:12px}
@@ -117,7 +118,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
  </div>
  <div class="flow">
   <section class="pn first" data-shot id="top"><div class="in"><div class="t">
-   <h1><span class="en">SOLUSTICS</span><small>솔루스틱스 · 종합물류컨설팅</small></h1>
+   <h1><span class="slg" role="img" aria-label="SOLUSTICS"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lgd"/></svg><span aria-hidden="true">o<i>L</i>us<i>T</i>ics</span></span><small>솔루스틱스 · 종합물류컨설팅</small></h1>
    <p class="slogan">물류의 문제를<br>현장에서 풀어냅니다</p>
    <p class="l">전략 수립부터 물류센터 기획, 운송 최적화, 현장 운영 개선, 시스템 도입까지. 솔루스틱스는 물류 전 과정을 하나로 보고 실행 가능한 답을 드립니다.</p>
    <div class="cta"><a class="btn p" href="#contact">무료 상담 신청</a><a class="btn g" href="#services">서비스 보기</a></div>
@@ -291,7 +292,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
     <li><h3><button type="button"><span class="n">03</span>실행 지원</button></h3><div class="bd"><p>협력사 선정, 계약, 현장 적용까지 함께 진행합니다.<b>상품을 옮기고 통로에 쌓인 짐을 치웁니다.</b></p></div></li>
     <li><h3><button type="button"><span class="n">04</span>성과 관리</button></h3><div class="bd"><p>정기 자문으로 개선 효과가 유지되도록 관리합니다.<b>이제 필요한 만큼만 움직입니다.</b></p></div></li>
    </ol>
-   <div class="pst"><img src="proc3d.jpg" alt=""><canvas id="proc3d" role="img" aria-label="한 창고가 진단, 설계, 실행, 성과 단계를 거치며 바뀌는 3D 그림"></canvas><span class="pt" data-p="-7,3.2,9.6" aria-hidden="true">입고</span><span class="pt o" data-p="7,3.2,9.6" aria-hidden="true">출고</span><span class="pt" data-st="0" data-p="-1.2,1.7,4.6" aria-hidden="true">통로에 쌓인 짐</span><span class="pt" data-st="0" data-p="4.6,3.5,-2.5" aria-hidden="true">흩어진 주력 상품</span><span class="pt" data-st="1" data-p="6,2.9,0.6" aria-hidden="true">새 배치안</span><span class="pt" data-st="1" data-p="-3.4,0.8,4.4" aria-hidden="true">한 방향 동선</span><span class="pt" data-st="2" data-p="5.4,3.7,0.6" aria-hidden="true">상품 재배치</span><span class="pt" data-st="2" data-p="-1.4,2.6,3.6" aria-hidden="true">통로 정리</span><span class="pt" data-st="3" data-p="-5.4,3.6,-2.5" aria-hidden="true">매달 점검</span><span class="pt" data-st="3" data-p="0.2,1,3.4" aria-hidden="true">짧아진 동선</span><div class="lgd"><span><i></i>자주 나가는 상품</span><span><i class="c"></i>그 외 상품</span></div></div>
+   <div class="pst"><img src="proc3d.jpg?v=2" alt=""><canvas id="proc3d" role="img" aria-label="한 창고가 진단, 설계, 실행, 성과 단계를 거치며 바뀌는 3D 그림"></canvas><span class="pt" data-p="-7,3.2,9.6" aria-hidden="true">입고</span><span class="pt o" data-p="7,3.2,9.6" aria-hidden="true">출고</span><span class="pt" data-st="0" data-p="-1.2,1.7,4.6" aria-hidden="true">통로에 쌓인 짐</span><span class="pt" data-st="0" data-p="4.6,3.5,-2.5" aria-hidden="true">흩어진 주력 상품</span><span class="pt" data-st="1" data-p="6,2.9,0.6" aria-hidden="true">새 배치안</span><span class="pt" data-st="1" data-p="-3.4,0.8,4.4" aria-hidden="true">한 방향 동선</span><span class="pt" data-st="2" data-p="5.4,3.7,0.6" aria-hidden="true">상품 재배치</span><span class="pt" data-st="2" data-p="-1.4,2.6,3.6" aria-hidden="true">통로 정리</span><span class="pt" data-st="3" data-p="-5.4,3.6,-2.5" aria-hidden="true">매달 점검</span><span class="pt" data-st="3" data-p="0.2,1,3.4" aria-hidden="true">짧아진 동선</span><div class="lgd"><span><i></i>자주 나가는 상품</span><span><i class="c"></i>그 외 상품</span></div></div>
   </div></div>
   <p class="pcap">이해를 돕기 위한 예시 그림입니다. 실제 개선안은 현장 진단 결과에 따라 달라집니다.</p>
  </div>
@@ -385,7 +386,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
    <p class="s">연구</p>
    <p class="r">「거점 통합을 통한 공급망 최적화 사례연구」, 한국SCM학회지 제11권 제1호 (2012, 공저)</p>
   </div>
-  <figure class="vid rv"><video controls playsinline preload="metadata" poster="intro_poster.jpg?v=261225e" aria-label="솔루스틱스 회사 소개 영상 (약 1분, 소리 없음)"><source src="slt_intro.mp4?v=261225e" type="video/mp4"></video><figcaption>회사 소개 영상 · 약 1분 · 소리 없음</figcaption></figure>
+  <figure class="vid rv"><video controls playsinline preload="metadata" poster="intro_poster.jpg?v=261225f" aria-label="솔루스틱스 회사 소개 영상 (약 1분, 소리 없음)"><source src="slt_intro.mp4?v=261225f" type="video/mp4"></video><figcaption>회사 소개 영상 · 약 1분 · 소리 없음</figcaption></figure>
  </div>
 </section>
 
@@ -433,13 +434,13 @@ form button{font:inherit;font-size:17px;font-weight:700;min-height:52px;border:0
 
 <style>
 footer{background:var(--deep);color:#A9B4C4;font-size:14px;line-height:1.8}footer .in{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:8px}
-footer b{font-family:'Space Grotesk',sans-serif;font-size:18px;letter-spacing:.04em;color:#fff}
+footer .slg{font-size:26px;color:#fff;--lt:#8fd0ff}footer .ftg{color:#fff;font-weight:500;margin-bottom:6px}
 .mbar{display:none}
 @media(max-width:860px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}.mbar a{min-height:50px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}.mbar .c{background:var(--navy);color:#fff}.mbar .q{background:var(--or);color:#fff}footer .in{padding-bottom:110px}}
 </style>
 <footer>
  <div class="in">
-  <b>SOLUSTICS</b>
+  <span class="slg" role="img" aria-label="SOLUSTICS"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lgd"/></svg><span aria-hidden="true">o<i>L</i>us<i>T</i>ics</span></span><p class="ftg">Make a better SCM</p>
   <p>주식회사 솔루스틱스 · 대표이사 박정희 · 사업자등록번호 222-87-01482 · 전화 02-6080-3233 · 서울특별시 강서구 마곡서로 152, B동 408호 (두산더랜드타워)</p>
   <p>© 2026 Solustics Co., Ltd. All rights reserved.</p>
  </div>
@@ -483,6 +484,6 @@ location.href='mailto:'+document.querySelector('.ci a[href^="mailto:"]').textCon
 m.hidden=false;m.textContent='메일 앱에 내용을 채웠습니다. 열린 메일에서 보내기를 눌러야 접수됩니다. 메일 앱이 열리지 않으면 02-6080-3233으로 전화해 주세요.';});
 })();
 </script>
-<script src="slt3d.js?v=261225e" defer></script>
+<script src="slt3d.js?v=261225f" defer></script>
 </body>
 </html>
