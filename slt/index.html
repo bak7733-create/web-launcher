@@ -403,6 +403,7 @@ form textarea{padding:12px 14px;resize:vertical}form .w{grid-column:1/-1}
 form .ag{flex-direction:row;align-items:center;gap:10px;font-weight:400;color:var(--mut)}form .ag input{width:20px;height:20px;flex:none}
 form input:focus,form textarea:focus{border-color:var(--navy);outline:2px solid rgba(19,32,51,.18)}form button:hover{background:#A63709}
 form button{font:inherit;font-size:17px;font-weight:700;min-height:52px;border:0;border-radius:6px;background:var(--or);color:#fff;cursor:pointer}
+form button[disabled]{opacity:.6;cursor:default}.pv{font-size:14px;color:var(--mut)}.pv summary{cursor:pointer;padding:10px 0;margin:-10px 0}.pv p{margin:8px 0 0;line-height:1.8}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#formMsg.er{color:#B3261E}#formMsg a{text-decoration:underline}
 #formMsg{grid-column:1/-1;font-size:15px;color:#0F766E;font-weight:700}
 @media(max-width:860px){.ct .in{grid-template-columns:1fr;gap:32px}form{grid-template-columns:1fr}}
 </style>
@@ -420,12 +421,14 @@ form button{font:inherit;font-size:17px;font-weight:700;min-height:52px;border:0
    </div>
   </div>
   <form id="contactForm" novalidate>
-   <label>회사명<input type="text" name="company" autocomplete="organization"></label>
-   <label>담당자<input type="text" name="name" autocomplete="name"></label>
-   <label>연락처<input type="tel" name="phone" autocomplete="tel"></label>
-   <label>이메일<input type="email" name="email" autocomplete="email"></label>
-   <label class="w">문의 내용<textarea name="message" rows="5" placeholder="현재 물류 현황과 고민을 간단히 적어 주세요."></textarea></label>
+   <label>회사명<input type="text" name="company" maxlength="100" autocomplete="organization"></label>
+   <label>담당자<input type="text" name="name" maxlength="50" autocomplete="name"></label>
+   <label>연락처<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+   <label>이메일<input type="email" name="email" maxlength="120" autocomplete="email"></label>
+   <label class="w">문의 내용<textarea name="message" maxlength="3000" rows="5" placeholder="현재 물류 현황과 고민을 간단히 적어 주세요."></textarea></label>
    <label class="w ag"><input type="checkbox" name="agree">개인정보 수집·이용에 동의합니다 (필수)</label>
+   <details class="w pv"><summary>수집 내용 보기</summary><p>수집 항목: 회사명, 담당자, 연락처, 이메일, 문의 내용<br>이용 목적: 상담 신청 확인과 답변<br>보관 기간: 상담이 끝난 뒤 1년까지 보관하고 삭제합니다.<br>보관 장소: 구글 클라우드(구글 시트·지메일)<br>동의하지 않으셔도 되며, 이 경우 전화로 상담하실 수 있습니다.</p></details>
+   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
    <button class="w" type="submit">상담 신청하기</button>
    <p id="formMsg" role="status" hidden></p>
   </form>
@@ -473,15 +476,24 @@ else addEventListener('scroll',function(){if(!tq)tq=requestAnimationFrame(functi
 var mb=document.getElementById('mbtn'),nv=document.getElementById('nav');
 mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
 nv.addEventListener('click',function(e){if(e.target.tagName==='A'){nv.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
-/* 문의 폼: 방문자의 메일 앱에 내용을 채워 연다 */
-document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var f=this.elements,m=document.getElementById('formMsg'),v=function(n){return f[n].value.trim()};
-function bad(t,n){m.hidden=false;m.textContent=t;f[n].focus()}
+/* 문의 폼: 구글시트로 접수한다. 실패하면 메일로 보내는 길을 보여 준다 */
+var FORM_URL='https://script.google.com/macros/s/AKfycbyHAbPU3wbiJB3ZyUK9r6X-FZMtbMdYCaGMxGwBLQx1d2XXm9tH_NfTE_xpiR-JdKG6/exec';
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var fm=this,f=fm.elements,m=document.getElementById('formMsg'),b=fm.querySelector('button'),v=function(n){return f[n].value.trim()};
+if(b.disabled)return;
+function say(t,er){m.hidden=false;m.className='w'+(er?' er':'');m.textContent=t}
+function bad(t,n){say(t,1);f[n].focus()}
 if(!v('name'))return bad('담당자 성함을 적어 주세요.','name');
 if(!v('phone')&&!v('email'))return bad('연락처나 이메일 중 하나를 적어 주세요.','phone');
+if(v('email')&&!f.email.checkValidity())return bad('이메일 주소를 다시 확인해 주세요.','email');
 if(!v('message'))return bad('문의 내용을 적어 주세요.','message');
 if(!f.agree.checked)return bad('개인정보 수집·이용에 동의해 주세요.','agree');
-location.href='mailto:'+document.querySelector('.ci a[href^="mailto:"]').textContent+'?subject='+encodeURIComponent('[상담 신청] '+(v('company')||v('name')))+'&body='+encodeURIComponent('회사명: '+v('company')+'\r\n담당자: '+v('name')+'\r\n연락처: '+v('phone')+'\r\n이메일: '+v('email')+'\r\n\r\n'+v('message'));
-m.hidden=false;m.textContent='메일 앱에 내용을 채웠습니다. 열린 메일에서 보내기를 눌러야 접수됩니다. 메일 앱이 열리지 않으면 02-6080-3233으로 전화해 주세요.';});
+var d={agree:true};['company','name','phone','email','message','website'].forEach(function(k){d[k]=v(k)});
+function fail(){say('접수하지 못했습니다. 적으신 내용은 그대로 있습니다. ',1);var a=document.createElement('a');a.textContent='메일로 보내기';
+a.href='mailto:'+document.querySelector('.ci a[href^="mailto:"]').textContent+'?subject='+encodeURIComponent('[상담 신청] '+(d.company||d.name))+'&body='+encodeURIComponent('회사명: '+d.company+'\r\n담당자: '+d.name+'\r\n연락처: '+d.phone+'\r\n이메일: '+d.email+'\r\n\r\n'+d.message);
+m.appendChild(a);m.appendChild(document.createTextNode(' 또는 02-6080-3233으로 전화해 주세요.'))}
+b.disabled=true;b.textContent='보내는 중…';m.hidden=true;
+var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},30000);
+fetch(FORM_URL,{method:'POST',body:JSON.stringify(d),signal:ac.signal}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;fm.reset();say('상담 신청이 접수되었습니다. 영업일 기준 2일 안에 연락드리겠습니다.')}).catch(fail).then(function(){clearTimeout(tm);b.disabled=false;b.textContent='상담 신청하기'})});
 })();
 </script>
 <script src="slt3d.js?v=261225f" defer></script>
