@@ -199,24 +199,38 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 @media(max-width:860px){.prw{grid-template-columns:auto 1fr;gap:2px 12px;padding:18px 0}.prw div{grid-column:1/-1}.fts{gap:32px;margin-bottom:36px}.ft h3{font-size:21px}}
 .pnote{font-size:14px;color:var(--mut);margin-top:26px}
 @media(max-width:980px){.pj{grid-template-columns:1fr 1fr}}@media(max-width:640px){.pj{grid-template-columns:1fr}}
+.trw{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;min-height:46px;border-radius:6px}.trw:hover{background:#EEF2F7}.trw:hover .nm,.trw[aria-expanded=true] .nm{color:var(--or)}
+.trg[hidden],.trd[hidden]{display:none}.trw .nm{font-size:15px;transition:color .2s}.trw .nm em{font-style:normal;font-size:12px;font-weight:700;color:var(--or);margin-left:8px}
+.lane{position:relative;align-self:stretch;overflow:hidden;margin:0 3px;--c:var(--navy)}.lane.big{--c:var(--or)}.lane.sme{--c:#7D8CA3}
+.rig{position:absolute;inset:0;transition:transform 1.9s cubic-bezier(.3,.05,.2,1);transition-delay:calc(var(--i)*130ms)}
+.rig::before{content:"";position:absolute;left:0;right:0;bottom:4px;height:7px;border-radius:4px;background:var(--c)}
+.rig img{position:absolute;right:0;bottom:8px;width:min(100%,68px);height:auto;filter:drop-shadow(0 2px 2px rgba(19,32,51,.25))}
+.anim .rig{transform:translateX(-101%)}.anim .tl.go .rig{transform:none}
+.lane.on .rig::before{background:repeating-linear-gradient(90deg,var(--c) 0 14px,#C9D1DD 14px 22px);background-size:220px 100%}
+.anim .tl.go .lane.on .rig::before{animation:road 5s linear infinite}.anim .tl.go .lane.on .rig img{animation:bump .5s ease-in-out infinite alternate}
+@keyframes road{from{background-position:0 0}to{background-position:-220px 0}}@keyframes bump{to{transform:translateY(-1.2px)}}
+.trd{margin:2px 0 12px 204px;padding:12px 18px;background:#fff;border:1px solid var(--line);border-radius:8px}.trd p{font-size:15.5px;color:var(--mut)}.trd p:first-child{font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.trd b{color:var(--or);margin-right:10px}.trd .tg{margin-left:8px;display:inline-block}
+.tlh{font-size:14px;color:var(--mut);margin:-14px 0 12px}
+@media(max-width:640px){.trh{grid-template-columns:1fr}.trh>span{display:none}.trw{grid-template-columns:1fr;gap:0;padding-top:8px}.trw .nm{font-size:14px}.trw .bars{height:31px}.rig img{width:min(100%,42px);bottom:6px}.rig::before{height:5px}.trd{margin:4px 0 12px;padding:12px 14px}}
 </style>
 <section class="band white" id="projects">
  <div class="in">
   <div class="head"><p class="kick">PROJECTS</p><h2>주요 수행 실적</h2><p class="sub">공공기관 연구용역부터 대기업 시스템 컨설팅, 중소기업 현장 개선까지. 2019년부터 연도순으로 정리했습니다.</p></div>
   <div class="flt" role="group" aria-label="실적 분류"><button type="button" data-f="" aria-pressed="true">전체<i class="num">11</i></button><button type="button" data-f="pub" aria-pressed="false">공공<i class="num">6</i></button><button type="button" data-f="big" aria-pressed="false">대기업<i class="num">2</i></button><button type="button" data-f="sme" aria-pressed="false">중소·현장<i class="num">3</i></button></div>
+  <p class="tlh">줄을 누르면 수행 내용을 볼 수 있습니다.</p>
   <div class="tl seq" id="tl" aria-label="연도별 수행 프로젝트">
    <div class="trh"><span></span><div class="yrs en num"><b><span class="cc">20</span>19</b><b><span class="cc">20</span>20</b><b><span class="cc">20</span>21</b><b><span class="cc">20</span>22</b><b><span class="cc">20</span>23</b><b><span class="cc">20</span>24</b><b><span class="cc">20</span>25</b></div></div>
-   <div class="trw" data-c="big" style="--i:0"><span class="nm">SK네트웍스</span><div class="bars"><i class="big" style="grid-column:1/2"></i></div></div>
-   <div class="trw" data-c="big" style="--i:1"><span class="nm">농협물류</span><div class="bars"><i class="big" style="grid-column:1/2"></i></div></div>
-   <div class="trw" data-c="pub" style="--i:2"><span class="nm">서울시농수산식품공사</span><div class="bars"><i class="pub" style="grid-column:1/2"></i></div></div>
-   <div class="trw" data-c="pub" style="--i:3"><span class="nm">해양수산부</span><div class="bars"><i class="pub" style="grid-column:1/4"></i></div></div>
-   <div class="trw" data-c="pub" style="--i:4"><span class="nm">대한상공회의소</span><div class="bars"><i class="pub" style="grid-column:1/4"></i></div></div>
-   <div class="trw" data-c="pub" style="--i:5"><span class="nm">행정안전부 (ISP)</span><div class="bars"><i class="pub" style="grid-column:2/4"></i></div></div>
-   <div class="trw" data-c="pub" style="--i:6"><span class="nm">행정안전부 (비축기준)</span><div class="bars"><i class="pub" style="grid-column:3/4"></i></div></div>
-   <div class="trw" data-c="sme" style="--i:7"><span class="nm">미트맵</span><div class="bars"><i class="sme" style="grid-column:4/5"></i></div></div>
-   <div class="trw" data-c="pub" style="--i:8"><span class="nm">대구경북신공항 워킹그룹</span><div class="bars"><i class="pub" style="grid-column:6/7"></i></div></div>
-   <div class="trw" data-c="sme" style="--i:9"><span class="nm">천지냉동</span><div class="bars"><i class="sme" style="grid-column:7/8"></i></div></div>
-   <div class="trw" data-c="sme" style="--i:10"><span class="nm">동방 · 미선</span><div class="bars"><i class="sme on" style="grid-column:7/8"></i></div></div>
+   <div class="trg" data-c="big" style="--i:0"><button class="trw" type="button" aria-expanded="false" aria-controls="trd0"><span class="nm">SK네트웍스</span><span class="bars"><span class="lane big" style="grid-column:1/2"><span class="rig"><img src="t_big.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd0" hidden><p><b class="num">2019</b>물류시스템 고도화 PI 컨설팅<span class="tg">대표 컨설턴트 수행</span></p><p>통합물류센터 구축과 신규 사업 확장에 대비한 통합물류시스템 To-Be 모델과 단계별 구축 방안을 도출했습니다.</p></div></div>
+   <div class="trg" data-c="big" style="--i:1"><button class="trw" type="button" aria-expanded="false" aria-controls="trd1"><span class="nm">농협물류</span><span class="bars"><span class="lane big" style="grid-column:1/2"><span class="rig"><img src="t_big.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd1" hidden><p><b class="num">2019</b>제주 해상운송체계 효율화 컨설팅<span class="tg">대표 컨설턴트 수행</span></p><p>제주-내륙 간 물동량을 분석하고 파렛트 전용선 도입 타당성과 단계별 이행 계획을 수립했습니다.</p></div></div>
+   <div class="trg" data-c="pub" style="--i:2"><button class="trw" type="button" aria-expanded="false" aria-controls="trd2"><span class="nm">서울시농수산식품공사</span><span class="bars"><span class="lane pub" style="grid-column:1/2"><span class="rig"><img src="t_pub.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd2" hidden><p><b class="num">2019</b>가락시장 시설현대화 물류계획 수립<span class="tg">대표 컨설턴트 수행</span></p><p>도매시장 시설현대화사업의 시장 도매권 분석과 물류계획 수립 연구에 참여했습니다.</p></div></div>
+   <div class="trg" data-c="pub" style="--i:3"><button class="trw" type="button" aria-expanded="false" aria-controls="trd3"><span class="nm">해양수산부</span><span class="bars"><span class="lane pub" style="grid-column:1/4"><span class="rig"><img src="t_pub.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd3" hidden><p><b class="num">2019~2021</b>해외물류시장 개척지원 컨설팅</p><p>리팩 유럽 통합허브 구축, 유진로지스틱스 인도네시아 진출, 삼화 물류사업 확장성 등 해외 진출 타당성을 검토했습니다.</p></div></div>
+   <div class="trg" data-c="pub" style="--i:4"><button class="trw" type="button" aria-expanded="false" aria-controls="trd4"><span class="nm">대한상공회의소</span><span class="bars"><span class="lane pub" style="grid-column:1/4"><span class="rig"><img src="t_pub.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd4" hidden><p><b class="num">2019~2021</b>제3자물류 · 물류효율화 지원 컨설팅</p><p>한국도키멕 생산물류 효율화, 케이피텍 물류 재구축, 자연나라 물류운영 프로세스 재설계 등을 수행했습니다.</p></div></div>
+   <div class="trg" data-c="pub" style="--i:5"><button class="trw" type="button" aria-expanded="false" aria-controls="trd5"><span class="nm">행정안전부 (ISP)</span><span class="bars"><span class="lane pub" style="grid-column:2/4"><span class="rig"><img src="t_pub.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd5" hidden><p><b class="num">2020~2021</b>재난관리자원 통합관리정보시스템 ISP · 분류·코드체계 구축</p><p>통합관리정보시스템 구축을 위한 정보화전략(ISP)과 자원 분류·코드 체계를 설계했습니다.</p></div></div>
+   <div class="trg" data-c="pub" style="--i:6"><button class="trw" type="button" aria-expanded="false" aria-controls="trd6"><span class="nm">행정안전부 (비축기준)</span><span class="bars"><span class="lane pub" style="grid-column:3/4"><span class="rig"><img src="t_pub.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd6" hidden><p><b class="num">2021</b>재난관리자원 비축관리기준 및 통합관리기준 연구</p><p>전국 재난관리자원의 비축 기준과 지역 통합관리센터 구축·운영 가이드를 수립했습니다.</p></div></div>
+   <div class="trg" data-c="sme" style="--i:7"><button class="trw" type="button" aria-expanded="false" aria-controls="trd7"><span class="nm">미트맵</span><span class="bars"><span class="lane sme" style="grid-column:4/5"><span class="rig"><img src="t_sme.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd7" hidden><p><b class="num">2022</b>육가공장 추진 · 수배송 체계 설계</p><p>가공장 추진 계획과 함께 주요 물류사 견적을 비교해 수배송 운영안을 수립했습니다.</p></div></div>
+   <div class="trg" data-c="pub" style="--i:8"><button class="trw" type="button" aria-expanded="false" aria-controls="trd8"><span class="nm">대구경북신공항 워킹그룹</span><span class="bars"><span class="lane pub" style="grid-column:6/7"><span class="rig"><img src="t_pub.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd8" hidden><p><b class="num">2024</b>신공항 물류·운송 분과 참여</p><p>신공항 배후 물류·운송 체계 논의에 분과 위원으로 참여했습니다.</p></div></div>
+   <div class="trg" data-c="sme" style="--i:9"><button class="trw" type="button" aria-expanded="false" aria-controls="trd9"><span class="nm">천지냉동</span><span class="bars"><span class="lane sme" style="grid-column:7/8"><span class="rig"><img src="t_sme.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd9" hidden><p><b class="num">2025</b>냉장창고 설비 개보수 자문</p><p>냉장창고 설비 개보수의 범위 산정과 시공 연계를 자문했습니다.</p></div></div>
+   <div class="trg" data-c="sme" style="--i:10"><button class="trw" type="button" aria-expanded="false" aria-controls="trd10"><span class="nm">동방 · 미선<em>진행 중</em></span><span class="bars"><span class="lane sme on" style="grid-column:7/8"><span class="rig"><img src="t_sme.webp" alt="" width="360" height="188"></span></span></span></button><div class="trd" id="trd10" hidden><p><b class="num">2025~</b>청주공장 상하역 운영 자문</p><p>제조공장 상하역 인력 운영 구조를 설계하고 정기 자문으로 운영을 관리하고 있습니다.</p></div></div>
   </div>
   <div class="fts" id="pj">
    <article class="ft" data-c="pub"><img src="f_pub.jpg" alt="비축창고 앞에 자재가 쌓인 3D 그림" width="1056" height="594" loading="lazy"><p class="m"><span class="y num">2020~2021</span>행정안전부</p><h3>재난관리자원 통합관리정보시스템 ISP · 분류·코드체계 구축</h3><p>통합관리정보시스템 구축을 위한 정보화전략(ISP)과 자원 분류·코드 체계를 설계했습니다.</p></article>
@@ -238,41 +252,48 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 </section>
 
 <style>
-.proc{display:grid;grid-template-columns:minmax(300px,.72fr) 1.6fr;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
-.ptx{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px;justify-content:center}
-.sw{display:grid;grid-template-columns:1fr 1fr;background:#EEF1F5;border-radius:10px;padding:4px}
-.sw button{font:inherit;font-size:16px;font-weight:700;min-height:46px;border:0;border-radius:7px;background:none;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
-.sw button[aria-pressed=true]{background:var(--navy);color:#fff}.sw button[data-s="1"][aria-pressed=true]{background:var(--or)}
-.say{min-height:7.6em;font-size:18px;line-height:1.7}.say b{display:block;font-size:22px;font-weight:900;line-height:1.4;margin-bottom:6px}.say p[hidden]{display:none}
-.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}.lgd span{display:flex;align-items:center;gap:7px}.lgd i{width:12px;height:12px;border-radius:3px;background:var(--or)}.lgd i.c{background:#9FB0C8}
-.pst{position:relative;min-height:460px;background:#E6EBF2;overflow:hidden}.pst canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pst img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.flat .pst img{display:block}.flat canvas,.flat .pt{display:none}
+/* 한 창고가 네 단계로 바뀐다: 화면을 내리는 동안 장면은 고정되고 단계만 넘어간다 */
+.prc{position:relative;--top:max(89px,calc((100svh + 73px)/2 - 370px))}.anim .prc:not(.flat){height:380vh}
+.pvw{display:grid;grid-template-columns:minmax(300px,.66fr) 1.6fr;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.anim .prc:not(.flat) .pvw{position:sticky;top:var(--top);height:min(740px,calc(100svh - 105px))}
+.pst{position:relative;min-height:460px;background:#C3CDDB;overflow:hidden}.pst canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pst img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.flat .pst img,.no3d .pst img{display:block}.flat canvas,.flat .pt,.no3d .pst canvas,.no3d .pt{display:none}
 .pt{position:absolute;left:0;top:0;font-size:14px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:3px 11px;white-space:nowrap;pointer-events:none}.pt.o{background:var(--or)}
+.pt[data-st]{opacity:0;transition:opacity .4s;background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(19,32,51,.22)}.pt[data-st].on{opacity:1}.pt[data-st="0"]{background:#B42318;color:#fff}
+.lgd{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.88);border-radius:8px;padding:5px 12px}.lgd span{display:flex;align-items:center;gap:7px}.lgd i{width:12px;height:12px;border-radius:3px;background:var(--or)}.lgd i.c{background:#9FB0C8}
 .pcap{font-size:14px;color:var(--mut);margin-top:12px}
-.stl{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.stl li{border-top:3px solid var(--navy);padding-top:18px;display:flex;flex-direction:column;gap:6px}
-.stl .n{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--or)}.stl h3{font-size:21px;font-weight:700}.stl p{font-size:16px;color:var(--mut)}
-@media(max-width:980px){.proc{grid-template-columns:1fr}.pst{order:-1;min-height:0;aspect-ratio:4/3}.say{min-height:7.4em;font-size:17px}.ptx{justify-content:flex-start}.stl{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.stl{grid-template-columns:1fr;gap:22px;margin-top:36px}.say b{font-size:20px}}
+.stl{list-style:none;margin:0;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.stl li{position:relative;padding:12px 0 12px 22px}
+.stl li::before,.stl li::after{content:"";position:absolute;left:0;top:0;width:4px;height:100%;border-radius:2px;background:var(--line)}
+.stl li::after{background:var(--or);transform:scaleY(0);transform-origin:top}.live .stl li.past::after{transform:none}.live .stl li.on::after{transform:scaleY(var(--p,1))}
+.stl h3{font-size:22px;font-weight:900;line-height:1.4}.stl button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:40px;width:100%;text-align:left;cursor:pointer;display:flex;align-items:baseline;gap:12px;transition:opacity .3s}
+.flat .stl button{cursor:default}.live .stl li:not(.on) button{opacity:.62}.live .stl li:not(.on) button:hover{opacity:1}
+.stl .n{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--or)}.stl p{font-size:16px;line-height:1.7;color:var(--mut)}.stl p b{display:block;margin-top:4px;color:var(--ink);font-weight:700}
+.live .stl .bd{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .3s}.live .stl .on .bd{grid-template-rows:1fr;opacity:1}.stl .bd p{overflow:hidden;min-height:0}
+@media(max-width:980px){
+ .prc{--top:71px}.pvw{grid-template-columns:minmax(0,1fr)}.pst{order:-1;min-height:0;aspect-ratio:4/3}
+ .anim .prc:not(.flat) .pvw{height:calc(100svh - 81px);grid-template-rows:minmax(0,1fr) auto}.anim .prc:not(.flat) .pst{aspect-ratio:auto}
+ .live .stl{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:0 8px;padding:14px 16px 18px}
+ .live .stl li{display:contents}.live .stl li::before,.live .stl li::after{display:none}.live .stl h3{font-size:14.5px;border-top:4px solid var(--line);padding-top:6px;grid-row:1}.live .stl li.past h3{border-color:var(--or2)}.live .stl li.on h3{border-color:var(--or)}
+ .live .stl button{display:block;min-height:44px;line-height:1.3}.live .stl .n{display:block;font-size:14px}.live .stl .on .bd{padding-top:8px}
+ .live .stl .bd{grid-row:2;grid-column:1/-1;display:block;visibility:hidden;margin:0;height:0;transition:none}.live .stl .on .bd{visibility:visible;height:auto;min-height:7.2em}.stl p{font-size:15.5px}
+}
+@media(max-width:860px){.anim .prc:not(.flat) .pvw{height:calc(100svh - 81px - 76px)}}
+@media(max-width:560px){.live .stl h3{font-size:13.5px;letter-spacing:-.03em;white-space:nowrap}.pt{font-size:12.5px;padding:2px 8px}.lgd{font-size:12px;left:8px;bottom:8px;padding:3px 9px}}
 </style>
 <section class="band" id="process">
  <div class="in">
   <div class="head"><p class="kick">PROCESS</p><h2>보고서로 끝내지 않습니다</h2><p class="sub">상품 위치와 동선을 바꾸면 같은 창고도 다르게 움직입니다.</p></div>
-  <div class="proc" id="proc">
-   <div class="ptx">
-    <div class="sw" role="group" aria-label="개선 전후 비교"><button type="button" data-s="0" aria-pressed="false">개선 전</button><button type="button" data-s="1" aria-pressed="true">개선 후</button></div>
-    <div class="say" aria-live="polite"><p data-say="0" hidden><b>창고를 한 바퀴 돌아 나옵니다</b>자주 나가는 상품이 곳곳에 흩어져 있고, 통로에는 짐이 쌓여 있습니다.</p><p data-say="1"><b>필요한 만큼만 움직입니다</b>자주 나가는 상품을 출고장 앞에 모으고, 동선을 한 방향으로 정리합니다.</p></div>
-    <div class="lgd"><span><i></i>자주 나가는 상품</span><span><i class="c"></i>그 외 상품</span></div>
-   </div>
-   <div class="pst"><img src="proc3d.jpg" alt=""><canvas id="proc3d" role="img" aria-label="같은 창고에서 지게차가 움직이는 길을 개선 전과 후로 비교하는 3D 그림"></canvas><span class="pt" data-at="in" aria-hidden="true">입고</span><span class="pt o" data-at="out" aria-hidden="true">출고</span></div>
-  </div>
+  <div class="prc" id="proc"><div class="pvw">
+   <ol class="stl">
+    <li><h3><button type="button"><span class="n">01</span>현장 진단</button></h3><div class="bd"><p>데이터와 현장 실사로 비용이 새는 지점을 찾습니다.<b>지금은 창고를 한 바퀴 돌아 나옵니다.</b></p></div></li>
+    <li><h3><button type="button"><span class="n">02</span>개선안 설계</button></h3><div class="bd"><p>비용·운영·투자 효과를 비교한 실행안을 제시합니다.<b>자주 나가는 상품을 출고장 앞에 모으는 배치안을 그립니다.</b></p></div></li>
+    <li><h3><button type="button"><span class="n">03</span>실행 지원</button></h3><div class="bd"><p>협력사 선정, 계약, 현장 적용까지 함께 진행합니다.<b>상품을 옮기고 통로에 쌓인 짐을 치웁니다.</b></p></div></li>
+    <li><h3><button type="button"><span class="n">04</span>성과 관리</button></h3><div class="bd"><p>정기 자문으로 개선 효과가 유지되도록 관리합니다.<b>이제 필요한 만큼만 움직입니다.</b></p></div></li>
+   </ol>
+   <div class="pst"><img src="proc3d.jpg" alt=""><canvas id="proc3d" role="img" aria-label="한 창고가 진단, 설계, 실행, 성과 단계를 거치며 바뀌는 3D 그림"></canvas><span class="pt" data-p="-7,3.2,9.6" aria-hidden="true">입고</span><span class="pt o" data-p="7,3.2,9.6" aria-hidden="true">출고</span><span class="pt" data-st="0" data-p="-1.2,1.7,4.6" aria-hidden="true">통로에 쌓인 짐</span><span class="pt" data-st="0" data-p="4.6,3.5,-2.5" aria-hidden="true">흩어진 주력 상품</span><span class="pt" data-st="1" data-p="6,2.9,0.6" aria-hidden="true">새 배치안</span><span class="pt" data-st="1" data-p="-3.4,0.8,4.4" aria-hidden="true">한 방향 동선</span><span class="pt" data-st="2" data-p="5.4,3.7,0.6" aria-hidden="true">상품 재배치</span><span class="pt" data-st="2" data-p="-1.4,2.6,3.6" aria-hidden="true">통로 정리</span><span class="pt" data-st="3" data-p="-5.4,3.6,-2.5" aria-hidden="true">매달 점검</span><span class="pt" data-st="3" data-p="0.2,1,3.4" aria-hidden="true">짧아진 동선</span><div class="lgd"><span><i></i>자주 나가는 상품</span><span><i class="c"></i>그 외 상품</span></div></div>
+  </div></div>
   <p class="pcap">이해를 돕기 위한 예시 그림입니다. 실제 개선안은 현장 진단 결과에 따라 달라집니다.</p>
-  <ol class="stl">
-   <li><span class="n">01</span><h3>현장 진단</h3><p>데이터와 현장 실사로 비용이 새는 지점을 찾습니다.</p></li>
-   <li><span class="n">02</span><h3>개선안 설계</h3><p>비용·운영·투자 효과를 비교한 실행안을 제시합니다.</p></li>
-   <li><span class="n">03</span><h3>실행 지원</h3><p>협력사 선정, 계약, 현장 적용까지 함께 진행합니다.</p></li>
-   <li><span class="n">04</span><h3>성과 관리</h3><p>정기 자문으로 개선 효과가 유지되도록 관리합니다.</p></li>
-  </ol>
  </div>
 </section>
 
@@ -297,6 +318,13 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 @keyframes mdot{0%,38%{opacity:0;transform:scale(.4)}46%,92%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes mchk{0%,42%{stroke-dashoffset:1}54%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media(max-width:640px){.rep svg text{font-size:16px!important}.rep svg text.s{font-size:15px!important}}
+.tbs{perspective:1100px;padding:20px 6px 34px}.tbf{transform-style:preserve-3d}.anim .rep.go .tbf{animation:flt 6s ease-in-out infinite alternate}@keyframes flt{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.tab{--rx:10deg;--ry:-10deg;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s ease-out;border-radius:20px;padding:11px;background:linear-gradient(135deg,#5b6b82,#1f2b3d 40%,#0c1420);box-shadow:1px 1px 0 #7a8aa1,3px 4px 0 #2c394d,5px 7px 0 #1a2433,18px 34px 44px rgba(0,0,0,.5)}
+.scr{transform-style:preserve-3d;background:linear-gradient(160deg,#fff,#E4EBF4);border-radius:11px;padding:12px 14px 20px;color:var(--ink)}
+.sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #C9D1DD;padding-bottom:9px;margin-bottom:14px}.sh b{font-size:15px}.sh i{width:44px;height:11px;border-radius:6px;background:var(--or)}
+.cds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform-style:preserve-3d}
+.cd{background:#fff;border-radius:9px;padding:9px 10px 10px;box-shadow:0 10px 18px rgba(19,32,51,.2);transform:translateZ(var(--z))}.cd b{display:block;font-size:13px;margin-bottom:6px}.anim .rep .cd{transform:translateZ(0);transition:transform 1.1s cubic-bezier(.22,1,.36,1) .25s}.anim .rep.go .cd{transform:translateZ(var(--z))}
+.rep .cd svg{filter:none}@media(max-width:640px){.tab{padding:8px;border-radius:15px}.scr{padding:10px 10px 14px}.cds{gap:6px}.cd{padding:7px 6px 8px}.cd b{font-size:12px}}
 .md{transform-box:fill-box;transform-origin:center}.rep svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(19,32,51,.10))}.rep svg text{fill:#132033!important;stroke:none!important;font:700 13px "Noto Sans KR",sans-serif}.rep svg text.s{font-weight:500;font-size:11.5px;fill:#4A5668!important}.rep figcaption{font-size:13.5px;color:#A9B4C4;margin-top:10px}
 @media(max-width:860px){.rt{grid-template-columns:1fr}}
 </style>
@@ -310,10 +338,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
    <div><a class="btn p" href="#contact">정기 자문 상담하기</a></div>
   </div>
   <div class="box rv" style="--i:1">
-   <figure class="rep rv"><div class="rbg"><svg viewBox="0 0 420 150" role="img" aria-label="월간 점검 보고서 예시 화면"><rect class="w" x="1" y="1" width="418" height="148" rx="8"/><path class="g" d="M1 30H419"/><text x="16" y="21">월간 점검 보고서</text><rect class="of" x="356" y="10" width="48" height="12" rx="6"/>
-<rect class="g" x="16" y="44" width="118" height="92" rx="5"/><text class="s" x="26" y="60">물류비</text><rect style="--d:0" class="mb gf" x="28" y="100" width="12" height="26"/><rect style="--d:1" class="mb gf" x="46" y="92" width="12" height="34"/><rect style="--d:2" class="mb gf" x="64" y="96" width="12" height="30"/><rect style="--d:3" class="mb gf" x="82" y="84" width="12" height="42"/><rect style="--d:4" class="mb of" x="100" y="76" width="12" height="50"/>
-<rect class="g" x="150" y="44" width="118" height="92" rx="5"/><text class="s" x="160" y="60">생산성</text><path class="g" d="M162 126H256"/><path class="o ml" pathLength="1" d="M162 116L182 108L200 112L220 94L238 88L256 72"/><circle class="of md" cx="256" cy="72" r="3.5"/>
-<rect class="g" x="284" y="44" width="120" height="92" rx="5"/><text class="s" x="294" y="60">개선 과제</text><path style="--d:0" class="o mc" pathLength="1" d="M296 78l4 4 7-8"/><path class="g" d="M314 78H390"/><path style="--d:1" class="o mc" pathLength="1" d="M296 98l4 4 7-8"/><path class="g" d="M314 98H376"/><rect class="g" x="295" y="112" width="11" height="11" rx="2"/><path class="g" d="M314 118H384"/></svg></div><figcaption>예시 화면 — 실제 보고서 구성은 과제에 맞춰 정합니다.</figcaption></figure>
+   <figure class="rep rv"><div class="tbs" role="img" aria-label="월간 점검 보고서 예시 화면"><div class="tbf"><div class="tab" id="tab"><div class="scr"><div class="sh"><b>월간 점검 보고서</b><i></i></div><div class="cds"><div class="cd" style="--z:26px"><b>물류비</b><svg viewBox="22 70 96 60" aria-hidden="true"><rect style="--d:0" class="mb gf" x="28" y="100" width="12" height="26"/><rect style="--d:1" class="mb gf" x="46" y="92" width="12" height="34"/><rect style="--d:2" class="mb gf" x="64" y="96" width="12" height="30"/><rect style="--d:3" class="mb gf" x="82" y="84" width="12" height="42"/><rect style="--d:4" class="mb of" x="100" y="76" width="12" height="50"/></svg></div><div class="cd" style="--z:52px"><b>생산성</b><svg viewBox="158 66 104 64" aria-hidden="true"><path class="g" d="M162 126H256"/><path class="o ml" pathLength="1" d="M162 116L182 108L200 112L220 94L238 88L256 72"/><circle class="of md" cx="256" cy="72" r="3.5"/></svg></div><div class="cd" style="--z:34px"><b>개선 과제</b><svg viewBox="291 68 102 62" aria-hidden="true"><path style="--d:0" class="o mc" pathLength="1" d="M296 78l4 4 7-8"/><path class="g" d="M314 78H390"/><path style="--d:1" class="o mc" pathLength="1" d="M296 98l4 4 7-8"/><path class="g" d="M314 98H376"/><rect class="g" x="295" y="112" width="11" height="11" rx="2"/><path class="g" d="M314 118H384"/></svg></div></div></div></div></div></div><figcaption>예시 화면 — 실제 보고서 구성은 과제에 맞춰 정합니다.</figcaption></figure>
    <span class="tagl">MONTHLY ADVISORY</span>
    <h3>매달 이렇게 진행합니다</h3>
    <ul>
@@ -434,6 +459,15 @@ document.querySelectorAll('.cu').forEach(function(el){var to=+el.textContent;onc
 /* 실적 분류 */
 var fb=document.querySelectorAll('.flt button'),pcs=document.querySelectorAll('#projects [data-c]');
 fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});var f=b.dataset.f;pcs.forEach(function(c){c.hidden=!!f&&c.dataset.c!==f})})});
+/* 실적 표: 줄을 누르면 설명, 분류를 바꾸면 트럭이 다시 출발 */
+var tl=document.getElementById('tl');
+tl.querySelectorAll('.trw').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';tl.querySelectorAll('.trw').forEach(function(x){x.setAttribute('aria-expanded',x===b&&o);x.nextElementSibling.hidden=!(x===b&&o)})})});
+fb.forEach(function(b){b.addEventListener('click',function(){var k=0;tl.querySelectorAll('.trg').forEach(function(g){if(!g.hidden)g.style.setProperty('--i',k++)});if(RM||!tl.classList.contains('go'))return;var r=tl.querySelectorAll('.rig');r.forEach(function(x){x.style.transition='none'});tl.classList.remove('go');void tl.offsetWidth;r.forEach(function(x){x.style.transition=''});tl.classList.add('go')})});
+/* 월간 보고서 태블릿: 마우스를 따라 기울고, 휴대폰에서는 화면 위치를 따라 기운다 */
+var tb=document.getElementById('tab');
+if(tb&&!RM){var bx=tb.closest('.box'),tq=0,tilt=function(x,y){tb.style.setProperty('--ry',(x*16-10).toFixed(1)+'deg');tb.style.setProperty('--rx',(10-y*12).toFixed(1)+'deg')};
+if(matchMedia('(hover:hover)').matches){bx.addEventListener('pointermove',function(e){var r=bx.getBoundingClientRect();tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});bx.addEventListener('pointerleave',function(){tilt(0,0)})}
+else addEventListener('scroll',function(){if(!tq)tq=requestAnimationFrame(function(){tq=0;var r=tb.getBoundingClientRect(),q=(r.top+r.height/2)/innerHeight-.5;if(Math.abs(q)<.9)tilt(q*.9,q)})},{passive:true})}
 /* 휴대폰 메뉴 */
 var mb=document.getElementById('mbtn'),nv=document.getElementById('nav');
 mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
@@ -449,6 +483,6 @@ location.href='mailto:'+document.querySelector('.ci a[href^="mailto:"]').textCon
 m.hidden=false;m.textContent='메일 앱에 내용을 채웠습니다. 열린 메일에서 보내기를 눌러야 접수됩니다. 메일 앱이 열리지 않으면 02-6080-3233으로 전화해 주세요.';});
 })();
 </script>
-<script src="slt3d.js?v=261225c" defer></script>
+<script src="slt3d.js?v=261225d" defer></script>
 </body>
 </html>
